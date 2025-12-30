@@ -1,24 +1,39 @@
 import React, { useContext, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const AdminLogin = () => {
-  const { login } = useContext(AuthContext);
+  const { login, loading } = useContext(AuthContext);
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setError(''); // Clear error when user types
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const loginSuccess = login(form.email, form.password);
+    setError('');
+    
+    if (!form.email || !form.password) {
+      setError('Please enter both email and password');
+      return;
+    }
+
+    const loginSuccess = await login(form.email, form.password);
     
     if (loginSuccess) {
       setSuccess(true);
       setError('');
+      // Redirect to dashboard after a short delay
+      setTimeout(() => {
+        navigate('/admin/dashboard');
+      }, 1000);
     } else {
-      setError('Invalid credentials');
+      setError('Invalid credentials. Please try again.');
       setSuccess(false);
     }
   };
@@ -47,7 +62,9 @@ const AdminLogin = () => {
             type="email"
             value={form.email} 
             onChange={handleChange} 
-            placeholder="admin@caroil.com" 
+            placeholder="admin@caroil.com"
+            disabled={loading}
+            required
           />
         </div>
         
@@ -59,11 +76,15 @@ const AdminLogin = () => {
             type="password" 
             value={form.password} 
             onChange={handleChange} 
-            placeholder="Password" 
+            placeholder="Password"
+            disabled={loading}
+            required
           />
         </div>
 
-        <button type="submit">Login</button>
+        <button type="submit" disabled={loading}>
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
         {error ? <div className="error-message">{error}</div> : null}
       </form>
       

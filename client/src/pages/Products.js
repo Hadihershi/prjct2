@@ -4,7 +4,7 @@ import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 
 const Products = () => {
-  const { categories, products } = useContext(AppContext);
+  const { categories, products, loading } = useContext(AppContext);
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
 
   const handleCategoryClick = (category) => setSelectedCategoryId(category.id);
@@ -17,6 +17,14 @@ const Products = () => {
   const selectedCategory = selectedCategoryId 
     ? categories.find(c => c.id === selectedCategoryId)
     : null;
+
+  if (loading) {
+    return (
+      <div className="products-page">
+        <p>Loading products and categories...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="products-page">

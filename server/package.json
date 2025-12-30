@@ -1,0 +1,17 @@
+{
+  "name": "hhadi-backend",
+  "version": "1.0.0",
+  "description": "Backend API for HHADI website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mysql2": "^3.6.5"
+  }
+}
+
